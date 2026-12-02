@@ -44,6 +44,9 @@ Plug 'ap/vim-css-color'
 " disabling vim-flow until https://github.com/flowtype/vim-flow/issues/49
 " is resolved - currently it opens too many flow processes.
 " Plug 'flowtype/vim-flow'
+if has('nvim')
+	Plug 'hat0uma/csvview.nvim'
+endif
 
 Plug 'tmux-plugins/vim-tmux'
 

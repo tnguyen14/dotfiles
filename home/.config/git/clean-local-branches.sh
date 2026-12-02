@@ -28,21 +28,21 @@ fi;
 
 echo "The following branches are merged or have a gone upstream:";
 printf "\n%s\n\n" "$TO_REMOVE";
-echo "Proceed?";
+read -r -p "Proceed? [Y/n] " result;
 
-select result in Yes No; do
-  if [[ "$result" == "Yes" ]]; then
+case "$result" in
+  ""|[Yy]|[Yy][Ee][Ss])
     echo "Removing in progress...";
     # -D (force): 'gone' branches are often squash-merged and not ancestors,
     # so -d would refuse them. The set above is already vetted as merged/gone.
-    echo "$TO_REMOVE" | xargs git branch -D;
-    if [[ "$?" -ne "0" ]]; then
+    if echo "$TO_REMOVE" | xargs git branch -D; then
+      echo "All branches removed!";
+    else
       echo "";
       echo "Some branches were not removed, you have to do it manually!";
-    else
-      echo "All branches removed!";
     fi
-  fi
-
-  break;
-done;
+    ;;
+  *)
+    echo "Aborted.";
+    ;;
+esac;
