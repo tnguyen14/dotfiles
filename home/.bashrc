@@ -44,7 +44,7 @@ export GOPATH=$HOME/go
 # so-fancy
 if [ ! -d "$HOME/github/so-fancy/diff-so-fancy" ]; then
 	mkdir -p "$HOME/github/so-fancy"
-	git clone https://github.com/so-fancy/diff-so-fancy.git "$HOME/github/so-fancy/diff-so-fancy"
+	git clone --depth 1 https://github.com/so-fancy/diff-so-fancy.git "$HOME/github/so-fancy/diff-so-fancy" || true
 fi
 
 # Construct $PATH
@@ -96,11 +96,11 @@ export PATH
 
 # Base16 Shell
 if [ ! -d "$HOME/.config/base16-shell" ]; then
-	git clone https://github.com/chriskempson/base16-shell.git "$HOME/.config/base16-shell"
+	git clone --depth 1 https://github.com/chriskempson/base16-shell.git "$HOME/.config/base16-shell" || true
 fi
 BASE16_SHELL=$HOME/.config/base16-shell/
 [ -n "$PS1" ] && [ -s "$BASE16_SHELL/profile_helper.sh" ] && source "$BASE16_SHELL/profile_helper.sh"
-base16_default-dark
+command -v base16_default-dark > /dev/null && base16_default-dark
 
 # Bash history
 # timestamps for later analysis. www.debian-administration.org/users/rossen/weblog/1
@@ -206,37 +206,26 @@ if [ -f "$HOME/.tmux.conf" ]; then
 	tpm=$?
 	if [ "$tpm" == 0 ] && [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
 		mkdir -p "$HOME/.tmux/plugins"
-		git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+		git clone --depth 1 https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm" || true
 	fi
 	unset tpm
 fi
 
 if [ ! -f ~/.git-completion.bash ]; then
-	curl -Lo ~/.git-completion.bash \
-		https://raw.github.com/git/git/master/contrib/completion/git-completion.bash
-fi
-
-# install vim-plug if it is not there
-if [ ! -f ~/.vim/autoload/plug.vim ]; then
-	curl -Lo ~/.vim/autoload/plug.vim --create-dirs \
-		https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-fi
-
-if [ ! -f ~/.config/nvim/autoload/plug.vim ]; then
-	curl -Lo ~/.config/nvim/autoload/plug.vim --create-dirs \
-		https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+	curl -fsSL --connect-timeout 5 -o ~/.git-completion.bash \
+		https://raw.githubusercontent.com/git/git/master/contrib/completion/git-completion.bash || true
 fi
 
 # download base16-default-dark Xresources file from
 # https://github.com/chriskempson/base16-xresources
 if [ ! -f ~/.config/base16-default-dark-256.Xresources ]; then
-	curl -Lo ~/.config/base16-default-dark-256.Xresources \
-		https://raw.githubusercontent.com/chriskempson/base16-xresources/master/xresources/base16-default-dark-256.Xresources
+	curl -fsSL --connect-timeout 5 -o ~/.config/base16-default-dark-256.Xresources \
+		https://raw.githubusercontent.com/chriskempson/base16-xresources/master/xresources/base16-default-dark-256.Xresources || true
 fi
 
 if [ ! -f ~/z.sh ]; then
-	curl -Lo ~/z.sh \
-		https://raw.githubusercontent.com/rupa/z/master/z.sh
+	curl -fsSL --connect-timeout 5 -o ~/z.sh \
+		https://raw.githubusercontent.com/rupa/z/master/z.sh || true
 fi
 
 # Aliases
