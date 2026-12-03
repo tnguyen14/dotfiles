@@ -350,11 +350,15 @@ tmux_opt_out=false
 if [ "$tmux_installed" = true ] && [ "$shell_is_interactive" = true ] \
 	&& [ "$already_inside_tmux" = false ] && [ "$tmux_opt_out" = false ] \
 	&& [ "$is_wsl_systemd_console" = false ]; then
-	tmux_client_attached=false
-	[ -n "$(tmux list-clients 2>/dev/null)" ] && tmux_client_attached=true
-
 	tmux_session_exists=false
 	tmux has-session -t default 2>/dev/null && tmux_session_exists=true
+
+	# Only count attached clients if the default session exists. Otherwise a
+	# client on a different (or dying) server can trigger the new-window branch
+	# with no session, so tmux makes a new "default" group and adds an extra window.
+	tmux_client_attached=false
+	[ "$tmux_session_exists" = true ] && [ -n "$(tmux list-clients 2>/dev/null)" ] \
+		&& tmux_client_attached=true
 
 	if [ "$tmux_client_attached" = true ]; then
 		# a tab is already open -> join with a new window
